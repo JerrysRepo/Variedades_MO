@@ -6,7 +6,7 @@ React y Google Apps Script expone únicamente el contenido público del sitio.
 ## Estado
 
 Versión inicial: `v0.1.0`. Incluye la arquitectura base, seguridad mínima, documentación y una
-interfaz funcional con datos simulados. Todavía no contiene credenciales ni despliegues reales.
+interfaz conectable a Apps Script. El modo sencillo usa la pestaña Mis productos; los datos simulados solo se usan en desarrollo sin VITE_API_URL.
 
 ## Requisitos
 
@@ -53,6 +53,7 @@ Las variables `VITE_*` son públicas dentro del navegador. Nunca guardes secreto
 ## Documentación
 
 - [Arquitectura](docs/architecture.md)
+- [Catálogo sencillo para el cliente](docs/catalogo-cliente.md)
 - [Configuración de Google](docs/google-setup.md)
 - [Seguridad](docs/security.md)
 - [Versionamiento](docs/versioning.md)

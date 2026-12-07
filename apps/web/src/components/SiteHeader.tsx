@@ -24,7 +24,6 @@ export function SiteHeader({ brand, navigation, whatsappLabel, whatsappUrl }: Si
         <a className="brand-lockup" href="#contenido-principal" aria-label="Ir al inicio">
           <BrandLogo alt={brand.name} className="brand-lockup__logo" />
           <span className="brand-lockup__text">
-            <strong>{brand.name}</strong>
             <small>{brand.tagline}</small>
           </span>
         </a>

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Catálogo público de Variedades MO administrado desde Google Sheets.",
+  "description": "CatÃ¡logo pÃºblico de Variedades MO administrado desde Google Sheets.",
   "packageManager": "npm@11.19.0",
   "engines": {
     "node": ">=24.0.0"
@@ -19,8 +19,9 @@
     "gas:version": "clasp -P apps/apps-script/.clasp.json version",
     "lint": "eslint .",
     "preview": "vite preview apps/web --config apps/web/vite.config.ts",
-    "test": "vitest run packages/contracts/src/index.test.ts",
-    "typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.app.json --noEmit && tsc -p apps/web/tsconfig.node.json --noEmit && tsc -p apps/apps-script/jsconfig.json --noEmit"
+    "test": "vitest run packages/contracts/src apps/web/src",
+    "typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.app.json --noEmit && tsc -p apps/web/tsconfig.node.json --noEmit && tsc -p apps/apps-script/jsconfig.json --noEmit",
+    "gas:bundle": "node scripts/bundle-apps-script.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

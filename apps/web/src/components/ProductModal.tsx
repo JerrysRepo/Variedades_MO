@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 
 import type { Product, SiteContent } from '@variedades-mo/contracts';
 
-import { formatPrice } from '../utils/formatPrice';
+import { ProductPrice } from './ProductPrice';
 import { ProductMedia } from './ProductMedia';
 
 type ProductModalProps = {
@@ -19,6 +19,8 @@ export function ProductModal({ categoryName, content, onClose, product }: Produc
   useEffect(() => {
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const appRoot = document.getElementById('root');
+    const previousInert = appRoot?.inert ?? false;
     const previousOverflow = document.body.style.overflow;
     const previousPaddingRight = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
@@ -26,6 +28,7 @@ export function ProductModal({ categoryName, content, onClose, product }: Produc
     document.body.style.overflow = 'hidden';
     if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
     closeButtonRef.current?.focus();
+    if (appRoot) appRoot.inert = true;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose();
@@ -39,6 +42,7 @@ export function ProductModal({ categoryName, content, onClose, product }: Produc
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      if (appRoot) appRoot.inert = previousInert;
       document.body.style.overflow = previousOverflow;
       document.body.style.paddingRight = previousPaddingRight;
       previouslyFocused?.focus();
@@ -75,8 +79,8 @@ export function ProductModal({ categoryName, content, onClose, product }: Produc
 
         <div className="product-modal__layout">
           <header className="product-modal__header">
-            <p className="product-card__category">{categoryName}</p>
             <h2 id={titleId}>{product.name}</h2>
+            <p className="product-card__category">{categoryName}</p>
           </header>
 
           <div className="product-modal__media">
@@ -91,22 +95,16 @@ export function ProductModal({ categoryName, content, onClose, product }: Produc
           </div>
 
           <div className="product-modal__content">
-            <p className="product-modal__price">
-              <span>{content.pricePrefix}</span>
-              <strong>{formatPrice(product.price, product.currency)}</strong>
-            </p>
+            <ProductPrice
+              product={product}
+              prefix={content.pricePrefix}
+              className="product-modal__price"
+            />
 
             <div className="product-modal__description">
               <h3>{content.productDescriptionLabel}</h3>
               <p id={descriptionId}>{product.description}</p>
             </div>
-
-            <dl className="product-modal__meta">
-              <div>
-                <dt>{content.productCodeLabel}</dt>
-                <dd>{product.id}</dd>
-              </div>
-            </dl>
           </div>
         </div>
       </section>

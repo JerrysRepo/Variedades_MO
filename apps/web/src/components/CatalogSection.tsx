@@ -15,6 +15,10 @@ type CatalogSectionProps = {
   selectedCategory: string;
 };
 
+function normalizeSearch(value: string) {
+  return value.trim().toLocaleLowerCase('es').normalize('NFD').replace(/\p{M}/gu, '');
+}
+
 export function CatalogSection({
   categories,
   content,
@@ -23,15 +27,17 @@ export function CatalogSection({
   selectedCategory,
 }: CatalogSectionProps) {
   const [query, setQuery] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const closeProductModal = useCallback(() => setSelectedProduct(null), []);
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  const selectedProduct = products.find((product) => product.id === selectedProductId);
+  const openProductModal = useCallback((product: Product) => setSelectedProductId(product.id), []);
+  const closeProductModal = useCallback(() => setSelectedProductId(null), []);
 
   const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase('es');
+    const normalizedQuery = normalizeSearch(query);
 
     return products.filter((product) => {
       const matchesCategory = !selectedCategory || product.category === selectedCategory;
-      const searchableText = `${product.name} ${product.description}`.toLocaleLowerCase('es');
+      const searchableText = normalizeSearch(`${product.name} ${product.description}`);
       const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
@@ -89,7 +95,7 @@ export function CatalogSection({
         <ProductGrid
           categories={categories}
           content={content}
-          onOpenProduct={setSelectedProduct}
+          onOpenProduct={openProductModal}
           products={filteredProducts}
         />
       </div>

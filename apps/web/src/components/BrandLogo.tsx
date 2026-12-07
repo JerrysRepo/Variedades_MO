@@ -10,9 +10,9 @@ export function BrandLogo({ alt = 'Variedades MOMO', className, decorative }: Br
       alt={decorative ? '' : alt}
       className={className}
       decoding="async"
-      height="1254"
+      height="724"
       src="/brand/variedades-momo-logo.png"
-      width="1254"
+      width="2172"
     />
   );
 }

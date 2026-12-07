@@ -14,21 +14,27 @@ const httpsUrlSchema = z
 
 const nullableHttpsUrlSchema = httpsUrlSchema.nullable();
 
-export const productSchema = z.object({
-  id: z.string().trim().min(1).max(80),
-  slug: identifierSchema,
-  name: z.string().trim().min(1).max(160),
-  category: identifierSchema,
-  description: z.string().trim().max(1000),
-  price: z.number().finite().nonnegative(),
-  currency: z
-    .string()
-    .trim()
-    .regex(/^[A-Z]{3}$/),
-  imageUrl: nullableHttpsUrlSchema,
-  featured: z.boolean(),
-  order: z.number().int().nonnegative(),
-});
+export const productSchema = z
+  .object({
+    id: z.string().trim().min(1).max(80),
+    slug: identifierSchema,
+    name: z.string().trim().min(1).max(160),
+    category: identifierSchema,
+    description: z.string().trim().max(1000),
+    price: z.number().finite().nonnegative(),
+    salePrice: z.number().finite().nonnegative().nullable().optional(),
+    currency: z
+      .string()
+      .trim()
+      .regex(/^[A-Z]{3}$/),
+    imageUrl: nullableHttpsUrlSchema,
+    featured: z.boolean(),
+    order: z.number().int().nonnegative(),
+  })
+  .refine((product) => product.salePrice == null || product.salePrice < product.price, {
+    path: ['salePrice'],
+    message: 'El precio promocional debe ser menor al precio normal',
+  });
 
 export const categorySchema = z.object({
   id: identifierSchema,

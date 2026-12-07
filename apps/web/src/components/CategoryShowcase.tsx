@@ -9,11 +9,6 @@ type CategoryShowcaseProps = {
   onSelect: (categoryId: string) => void;
 };
 
-const numberFormat = new Intl.NumberFormat('es-GT', {
-  minimumIntegerDigits: 2,
-  useGrouping: false,
-});
-
 export function CategoryShowcase({ categories, content, onSelect }: CategoryShowcaseProps) {
   if (categories.length === 0) return null;
 
@@ -26,38 +21,29 @@ export function CategoryShowcase({ categories, content, onSelect }: CategoryShow
 
   return (
     <section className="collections-section" aria-labelledby="collections-title">
-      <div className="page-container" id="colecciones">
+      <div className="page-container collections-layout" id="colecciones">
         <SectionHeading
           description={content.description}
           eyebrow={content.eyebrow}
           id="collections-title"
           title={content.title}
         />
-
-        <div className="category-grid">
-          {categories.map((category, index) => (
+        <div className="category-list">
+          {categories.map((category) => (
             <button
-              className="category-card"
+              className="category-choice"
               key={category.id}
               onClick={() => selectCategory(category.id)}
               type="button"
             >
-              <span className="category-card__media">
-                {category.imageUrl ? (
-                  <img alt="" loading="lazy" src={category.imageUrl} />
-                ) : (
-                  <span className="category-card__number" aria-hidden="true">
-                    {numberFormat.format(index + 1)}
-                  </span>
-                )}
-              </span>
-              <span className="category-card__content">
-                <small>{content.itemLabel}</small>
+              {category.imageUrl ? <img alt="" loading="lazy" src={category.imageUrl} /> : null}
+              <span className="category-choice__copy">
                 <strong>{category.name}</strong>
                 <span>{category.description}</span>
-                <b>
-                  {content.actionLabel} <Icon name="arrow" />
-                </b>
+              </span>
+              <span className="category-choice__arrow">
+                <Icon name="arrow" />
+                <span className="sr-only">{content.actionLabel}</span>
               </span>
             </button>
           ))}
