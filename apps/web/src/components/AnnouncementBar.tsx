@@ -8,9 +8,7 @@ export function AnnouncementBar({ enabled, text }: AnnouncementBarProps) {
 
   return (
     <div className="announcement-bar" role="status">
-      <span aria-hidden="true">✦</span>
       <p>{text}</p>
-      <span aria-hidden="true">✦</span>
     </div>
   );
 }

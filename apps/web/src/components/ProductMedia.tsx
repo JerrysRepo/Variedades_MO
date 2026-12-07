@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import { Icon } from './Icon';
+import { productImageUrl } from '../utils/productImage';
+
 type ProductMediaProps = {
   imageUrl: string | null;
   name: string;
@@ -5,16 +9,31 @@ type ProductMediaProps = {
 };
 
 export function ProductMedia({ imageUrl, name, placeholderLabel }: ProductMediaProps) {
-  if (imageUrl) {
+  const src = productImageUrl(imageUrl);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+
+  if (src && src !== failedUrl) {
     return (
-      <img alt={name} decoding="async" loading="lazy" referrerPolicy="no-referrer" src={imageUrl} />
+      <img
+        alt={name}
+        decoding="async"
+        loading="lazy"
+        onError={() => setFailedUrl(src)}
+        referrerPolicy="no-referrer"
+        src={src}
+      />
     );
   }
 
   return (
-    <div className="product-placeholder" aria-hidden="true">
-      <span>MO</span>
-      <small>{placeholderLabel}</small>
+    <div
+      className="product-placeholder"
+      role="img"
+      aria-label={`Fotografía no disponible: ${name}`}
+    >
+      <Icon name="gift" />
+      <span>{placeholderLabel}</span>
+      <small>Fotografía no disponible</small>
     </div>
   );
 }

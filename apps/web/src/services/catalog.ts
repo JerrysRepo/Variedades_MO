@@ -40,6 +40,7 @@ export async function getCatalog(signal?: AbortSignal): Promise<CatalogData> {
     const response = await fetch(buildCatalogUrl(), {
       headers: { Accept: 'application/json' },
       redirect: 'follow',
+      cache: 'no-store',
       signal: combinedSignal,
     });
 

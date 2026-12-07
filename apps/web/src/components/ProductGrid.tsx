@@ -1,6 +1,7 @@
 import type { Category, Product, SiteContent } from '@variedades-mo/contracts';
 
 import { ProductCard } from './ProductCard';
+import { Icon } from './Icon';
 
 type ProductGridProps = {
   categories: Category[];
@@ -15,7 +16,7 @@ export function ProductGrid({ categories, content, onOpenProduct, products }: Pr
   if (products.length === 0) {
     return (
       <div className="empty-state">
-        <span aria-hidden="true">♡</span>
+        <Icon name="search" />
         <h3>{content.emptyTitle}</h3>
         <p>{content.emptyDescription}</p>
       </div>

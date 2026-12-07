@@ -15,7 +15,6 @@ export function ContactSection({ content }: ContactSectionProps) {
       <div className="page-container" id="contacto">
         <div className="contact-panel">
           <div>
-            <p className="eyebrow eyebrow--light">{content.eyebrow}</p>
             <h2 id="contact-title">{content.title}</h2>
             <p>{content.description}</p>
           </div>

@@ -6,7 +6,7 @@
  */
 function doGet(event) {
   try {
-    const resource = String(event?.parameter?.resource || 'catalog')
+    const resource = String((event && event.parameter && event.parameter.resource) || 'catalog')
       .trim()
       .toLowerCase();
 

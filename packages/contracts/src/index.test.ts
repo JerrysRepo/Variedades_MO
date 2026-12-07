@@ -148,3 +148,14 @@ describe('catalogResponseSchema', () => {
     expect(result.data.categories).toHaveLength(1);
   });
 });
+
+describe('contrato de promociones', () => {
+  it('acepta APIs anteriores sin promoción, valores vacíos y descuentos válidos', () => {
+    for (const salePrice of [undefined, null, 0, 100]) {
+      expect(productSchema.safeParse({ ...validProduct, salePrice }).success).toBe(true);
+    }
+  });
+  it.each([-1, 125, 126, Infinity, '100'])('rechaza promoción inválida %s', (salePrice) => {
+    expect(productSchema.safeParse({ ...validProduct, salePrice }).success).toBe(false);
+  });
+});
